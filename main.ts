@@ -10,6 +10,13 @@ const line =
   "3% left. You saved me for emergencies, then spent me watching a " +
   "stranger unbox the charger you left at home.";
 
+// The brief caps the line at 25 words and the gate at 200 characters;
+// fail loudly rather than ship a line the judge never sees.
+const words = line.trim().split(/\s+/).length;
+if (words > 25 || line.length > 200) {
+  throw new Error(`line too long: ${words} words, ${line.length} characters`);
+}
+
 // An empty MAKEFUN_OUTPUT_DIR counts as unset, not as the current directory.
 const out = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(out, { recursive: true });
